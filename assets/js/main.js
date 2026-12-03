@@ -246,6 +246,32 @@ class Component extends DCLogic {
       } });
     });
 
+    /* ---------- faq: reveal + smooth single-open accordion ---------- */
+    if (q('.faq-home')) {
+      gsap.from('.faq-head > *', { y: 60, opacity: 0, stagger: 0.12, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.faq-home', start: 'top 80%' } });
+      gsap.from('.faq-item', { y: 40, opacity: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.faq-list', start: 'top 85%' } });
+      qa('.faq-item').forEach((item) => {
+        const body = item.querySelector('.faq-a');
+        const sum = item.querySelector('summary');
+        if (!body || !sum) return;
+        sum.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (!item.hasAttribute('open')) {
+            qa('.faq-item').forEach((o) => {
+              if (o !== item && o.hasAttribute('open')) {
+                const ob = o.querySelector('.faq-a');
+                gsap.to(ob, { height: 0, opacity: 0, duration: 0.3, ease: 'power2.inOut', onComplete: () => { o.removeAttribute('open'); gsap.set(ob, { height: 'auto' }); } });
+              }
+            });
+            item.setAttribute('open', '');
+            gsap.fromTo(body, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.4, ease: 'power2.out' });
+          } else {
+            gsap.to(body, { height: 0, opacity: 0, duration: 0.3, ease: 'power2.inOut', onComplete: () => { item.removeAttribute('open'); gsap.set(body, { height: 'auto' }); } });
+          }
+        });
+      });
+    }
+
     /* ---------- magnetic buttons ---------- */
     if (!window.matchMedia('(pointer: coarse)').matches) {
       qa('.magnet').forEach((el) => {
