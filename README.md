@@ -37,11 +37,18 @@ Es un sitio estático: sirve tal cual en GitHub Pages, Netlify, Vercel o cualqui
 
 ## Git / deploy
 
-El repo se publica solo en **GitHub Pages** en cada `push` a `main`, mediante el workflow
-`.github/workflows/deploy.yml` (sube la raíz del repo con `actions/upload-pages-artifact` y la
-publica con `actions/deploy-pages`). No hay paso de build.
+El sitio está publicado en **Vercel** (https://indash-web.vercel.app). Al estar conectado
+al repo, cada `push` a `main` dispara un deploy automático. Es un sitio estático, sin paso
+de build.
 
-Para activarlo una sola vez: **Settings → Pages → Source: GitHub Actions**.
+Estructura publicada:
+
+```
+index.html                    home (con FAQ y datos estructurados)
+servicios/<servicio>.html     sub-páginas por servicio (SEO + FAQ)
+sitemap.xml · robots.txt       para buscadores y crawlers de IA
+assets/                        css, js, img, video, logo
+```
 
 Flujo de trabajo:
 
