@@ -69,7 +69,7 @@ class Component extends DCLogic {
       .from('.hexwin .media-in', { opacity: 0, duration: 1 }, 0.9)
       .from('.hero-sub > *', { y: 40, opacity: 0, stagger: 0.1, duration: 0.9, ease: 'power3.out' }, 1.1)
       .from('.nav-in', { yPercent: -100, opacity: 0, duration: 0.9, ease: 'power3.out' }, 1.0)
-      .from('.scroll-cue', { opacity: 0, duration: 0.6 }, 1.5);
+      .from('.scroll-cue, .m-cue', { opacity: 0, duration: 0.6 }, 1.5);
     const shineLoop = gsap.delayedCall(6, function again() { shine(); shineLoop.restart(true); });
 
     /* ---------- hero: hexagon window opens on scroll ---------- */
@@ -107,7 +107,7 @@ class Component extends DCLogic {
       .to('.ceiling', { yPercent: -30, scale: 1.3, opacity: 0, duration: 0.8, ease: 'power1.in' }, 0)
       .to('.horizon', { opacity: 0, duration: 0.4 }, 0)
       .to('.hero-sub', { y: -90, opacity: 0, duration: 0.4, ease: 'power2.in' }, 0)
-      .to('.scroll-cue', { opacity: 0, duration: 0.2 }, 0)
+      .to('.scroll-cue, .m-cue', { opacity: 0, duration: 0.2 }, 0)
       .fromTo('.hero-overlay', { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 0.7);
 
     /* ---------- nav: progress, hide on scroll down ---------- */
